@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Online Stock Analysis System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            text-align: center;
+        }
+
+        header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            margin: 30px;
+        }
+
+        input {
+            padding: 10px;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 15px;
+            background-color: #1e3a8a;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Smart Online Stock Analysis System</h1>
+    <p>Analyze and Predict Stock Prices Easily</p>
+</header>
+
+<div class="container">
+    <h2>Check Stock Price</h2>
+    <input type="text" id="stockName" placeholder="Enter Stock Name">
+    <button onclick="analyzeStock()">Analyze</button>
+
+    <div class="result" id="result"></div>
+</div>
+<title>Smart Stock Price Analysis</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body style="font-family: Arial; text-align:center;">
+
+    <h2>Smart Online Stock Price Analysis System</h2>
+
+    <canvas id="stockChart" width="800" height="400"></canvas>
+    <br>
+    <button onclick="addRealTimeData()">Add Real-Time Data</button>
+
+    <p id="prediction"></p>
+
+    <script>
+        const ctx = document.getElementById('stockChart').getContext('2d');
+
+        // Historical Data
+        let labels = ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5'];
+        let prices = [500, 520, 510, 540, 560];
+
+        const stockChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Stock Price (₹)',
+                    data: prices,
+                    borderColor: 'blue',
+                    borderWidth: 2,
+                    fill: false
+                }]
+            }
+        });
+
+        // Real-time Data Simulation
+        function addRealTimeData() {
+            let lastPrice = prices[prices.length - 1];
+            let newPrice = lastPrice + (Math.random() * 20 - 10);
+            newPrice = Math.round(newPrice);
+
+            labels.push('Day ' + (labels.length + 1));
+            prices.push(newPrice);
+
+            stockChart.update();
+
+            predictNextPrice();
+        }
+
+        // Simple Forecast (Average Growth Method)
+        function predictNextPrice() {
+            let totalGrowth = 0;
+            for (let i = 1; i < prices.length; i++) {
+                totalGrowth += prices[i] - prices[i - 1];
+            }
+
+            let avgGrowth = totalGrowth / (prices.length - 1);
+            let predictedPrice = prices[prices.length - 1] + avgGrowth;
+            predictedPrice = Math.round(predictedPrice);
+
+            document.getElementById("prediction").innerHTML =
+                "Predicted Next Price: ₹ " + predictedPrice;
+        }
+
+        // Initial Prediction
+        predictNextPrice();
+    </script>
+<footer>
+    © 2026 Smart Stock Analysis Project
+</footer>
+
+<script>
+    function analyzeStock() {
+        var stock = document.getElementById("stockName").value;
+
+        if(stock == "") {
+            document.getElementById("result").innerHTML = "Please enter a stock name.";
+        } else {
+            // Demo random price generator
+            var price = (Math.random() * 1000).toFixed(2);
+            var prediction = (price * 1.05).toFixed(2);
+
+            document.getElementById("result").innerHTML =
+                "Current Price of " + stock + ": ₹" + price +
+                "<br>Predicted Next Price: ₹" + prediction;
+        }
+    }
+</script>
+
+</body>
+</html>
